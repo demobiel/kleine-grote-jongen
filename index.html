@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De bijzonder fantastische avonturen van de kleine grote jongen — Luisterboek</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo:  #2d2a6e;
+      --purple:  #6b3fa0;
+      --gold:    #e8a838;
+      --cream:   #fdf8f0;
+      --text:    #1a1a2e;
+      --muted:   #6b6b8a;
+      --white:   #ffffff;
+      --radius:  14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ───────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+      color: var(--white);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      opacity: 0.95;
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 0.9rem;
+      font-family: 'Arial', sans-serif;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(160deg, var(--indigo) 0%, #1a1040 60%, #0d0820 100%);
+      color: var(--white);
+      padding: 80px 40px 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='200' cy='200' r='180' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='40'/%3E%3Ccircle cx='200' cy='200' r='120' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='30'/%3E%3C/svg%3E") center/cover;
+      pointer-events: none;
+    }
+
+    /* floating stars */
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite alternate;
+      opacity: 0.6;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(1); }
+      to   { opacity: 0.9; transform: scale(1.4); }
+    }
+
+    .hero-book {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .hero-book img {
+      width: 240px;
+      border-radius: 8px;
+      box-shadow: -8px 8px 40px rgba(0,0,0,0.6), 4px 0 0 rgba(255,255,255,0.05);
+      transform: perspective(600px) rotateY(8deg);
+      transition: transform 0.4s;
+    }
+
+    .hero-book img:hover {
+      transform: perspective(600px) rotateY(0deg) scale(1.03);
+    }
+
+    .hero-book::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 10%;
+      width: 80%;
+      height: 20px;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.4) 0%, transparent 70%);
+      filter: blur(6px);
+    }
+
+    .hero-text { max-width: 520px; }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--indigo);
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+
+    .hero-text .authors {
+      color: var(--gold);
+      font-style: italic;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--indigo);
+      border: none;
+      padding: 15px 32px;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Arial', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(232,168,56,0.4);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232,168,56,0.55);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+      padding: 13px 28px;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: 'Arial', sans-serif;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: rgba(232,168,56,0.1);
+    }
+
+    .price-tag {
+      color: var(--gold);
+      font-size: 1.4rem;
+      font-weight: bold;
+      font-family: 'Arial', sans-serif;
+    }
+
+    /* ── AUDIO PREVIEW ────────────────────────────── */
+    .preview-section {
+      background: var(--white);
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .section-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--indigo);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 40px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .player-card {
+      background: linear-gradient(135deg, var(--indigo), var(--purple));
+      border-radius: var(--radius);
+      padding: 32px;
+      width: 100%;
+      max-width: 640px;
+      color: var(--white);
+      box-shadow: 0 8px 40px rgba(45,42,110,0.25);
+    }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .player-cover {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .player-info strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .player-info span {
+      font-size: 0.82rem;
+      opacity: 0.7;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .player-locked {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      font-family: 'Arial', sans-serif;
+      opacity: 0.8;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-bar {
+      background: rgba(255,255,255,0.2);
+      height: 5px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      background: var(--gold);
+      height: 100%;
+      border-radius: 10px;
+      width: 35%;
+      position: relative;
+      transition: width 0.1s;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      background: var(--white);
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(0,0,0,0.3);
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      opacity: 0.7;
+      font-family: 'Arial', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      opacity: 0.75;
+      transition: opacity 0.2s, transform 0.15s;
+      font-size: 1.1rem;
+      padding: 4px;
+    }
+
+    .ctrl-btn:hover { opacity: 1; transform: scale(1.15); }
+
+    .play-btn {
+      background: var(--gold);
+      color: var(--indigo);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(232,168,56,0.5);
+    }
+
+    .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 22px rgba(232,168,56,0.7); }
+
+    .chapter-list {
+      margin-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 18px;
+    }
+
+    .chapter-list h4 {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      font-family: 'Arial', sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .chapter-item:hover { background: rgba(255,255,255,0.08); }
+
+    .chapter-item.active { background: rgba(255,255,255,0.12); }
+
+    .chapter-num {
+      font-size: 0.75rem;
+      opacity: 0.5;
+      font-family: 'Arial', sans-serif;
+      width: 20px;
+    }
+
+    .chapter-name {
+      flex: 1;
+      font-size: 0.9rem;
+    }
+
+    .chapter-dur {
+      font-size: 0.78rem;
+      opacity: 0.55;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .chapter-lock {
+      opacity: 0.35;
+      font-size: 0.85rem;
+    }
+
+    /* ── ABOUT ────────────────────────────────────── */
+    .about-section {
+      padding: 80px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-section h2 {
+      font-size: 1.9rem;
+      color: var(--indigo);
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      color: #3a3a5c;
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      background: rgba(107,63,160,0.1);
+      color: var(--purple);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .quote-box blockquote {
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.8;
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+
+    .quote-box blockquote::before { content: '\201C'; font-size: 2.5rem; color: var(--gold); line-height: 0; vertical-align: -0.4em; margin-right: 4px; }
+
+    .quote-attr {
+      font-size: 0.85rem;
+      font-family: 'Arial', sans-serif;
+      opacity: 0.7;
+      font-style: normal;
+    }
+
+    .quote-attr strong { color: var(--gold); display: block; font-size: 0.9rem; }
+
+    .book-details {
+      margin-top: 28px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+
+    .book-details h4 {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: 'Arial', sans-serif;
+      margin-bottom: 14px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0eaf8;
+      font-size: 0.9rem;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row span:first-child { color: var(--muted); }
+    .detail-row span:last-child { font-weight: bold; color: var(--indigo); }
+
+    /* ── ILLUSTRATIE PREVIEW ──────────────────────── */
+    .gallery-section {
+      background: var(--white);
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .gallery-grid img {
+      height: 220px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .gallery-grid img:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    }
+
+    /* ── AUTEURS ──────────────────────────────────── */
+    .authors-section {
+      padding: 80px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+      text-align: left;
+    }
+
+    .author-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 3px solid var(--gold);
+    }
+
+    .author-card h3 {
+      font-size: 1.05rem;
+      color: var(--indigo);
+      margin-bottom: 6px;
+    }
+
+    .author-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-family: 'Arial', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ── PRICING / CTA ────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--indigo) 0%, #1a1040 100%);
+      color: var(--white);
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      opacity: 0.8;
+      margin-bottom: 40px;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .pricing-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      padding: 40px 48px;
+      display: inline-block;
+      min-width: 340px;
+      backdrop-filter: blur(10px);
+    }
+
+    .pricing-price {
+      font-size: 3rem;
+      font-weight: bold;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .pricing-price sup { font-size: 1.4rem; vertical-align: super; }
+
+    .pricing-desc {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      opacity: 0.65;
+      margin-bottom: 28px;
+    }
+
+    .perks {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    .perks li {
+      padding: 7px 0;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.92rem;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .perks li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      background: #0d0820;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 28px 40px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.82rem;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── MODAL ────────────────────────────────────── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      max-width: 480px;
+      width: 90%;
+      position: relative;
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .modal h2 {
+      color: var(--indigo);
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-family: 'Arial', sans-serif;
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-family: 'Arial', sans-serif;
+      color: var(--indigo);
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Arial', sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--purple);
+    }
+
+    .modal-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--indigo);
+      border: none;
+      padding: 14px;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Arial', sans-serif;
+      transition: transform 0.2s;
+      margin-top: 8px;
+    }
+
+    .modal-submit:hover { transform: translateY(-1px); }
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 820px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 24px 80px;
+        gap: 40px;
+      }
+
+      .hero-actions { justify-content: center; }
+      .about-section { grid-template-columns: 1fr; padding: 60px 24px; }
+      .authors-grid { grid-template-columns: 1fr; }
+      header { padding: 14px 20px; }
+      nav a { margin-left: 14px; font-size: 0.82rem; }
+      .hero-text h1 { font-size: 1.8rem; }
+      .gallery-section, .preview-section, .cta-section, .authors-section { padding: 50px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">✦ <span>Dromenland</span> Luisterboeken</div>
+  <nav>
+    <a href="#fragment">Beluisteren</a>
+    <a href="#verhaal">Het verhaal</a>
+    <a href="#auteurs">Auteurs</a>
+    <a href="#kopen" onclick="openModal()">Kopen</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars" id="stars"></div>
+
+  <div class="hero-book">
+    <img
+      src="https://www.uitgeverijhetpunt.be/wp-content/uploads/2020/12/9789460795312.jpg"
+      alt="Boekomslag De bijzonder fantastische avonturen van de kleine grote jongen"
+    />
+  </div>
+
+  <div class="hero-text">
+    <span class="badge">✦ Luisterboek</span>
+    <h1>De bijzonder fantastische avonturen van de kleine grote jongen</h1>
+    <p class="authors">Magali de Jonghe &amp; Miek Decleir</p>
+    <p>
+      Iedere nacht beleeft de kleine grote jongen een bijzonder fantastisch avontuur in Dromenland.
+      Heksen, Draken, Tovenaars en Elfen — hij leert ze allemaal kennen op een heel bijzondere manier.
+      Maar kan hij het verschil maken wanneer Dromenland in gevaar komt?
+    </p>
+    <div class="hero-actions">
+      <a href="#kopen" class="btn-primary" onclick="openModal()">Luisterboek kopen — <span class="price-tag" style="font-size:1rem;">€9,99</span></a>
+      <a href="#fragment" class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Beluister fragment
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIO PREVIEW -->
+<section class="preview-section" id="fragment">
+  <p class="section-label">Gratis preview</p>
+  <h2 class="section-title">Beluister een fragment</h2>
+  <p class="section-sub">Ontdek de magie van Dromenland — het eerste hoofdstuk is gratis.</p>
+
+  <div class="player-card">
+    <div class="player-header">
+      <img
+        class="player-cover"
+        src="https://www.uitgeverijhetpunt.be/wp-content/uploads/2020/12/9789460795312.jpg"
+        alt="Cover"
+      />
+      <div class="player-info">
+        <strong>Hoofdstuk 1 — De eerste nacht</strong>
+        <span>De bijzonder fantastische avonturen...</span>
+      </div>
+      <div class="player-locked">🔓 Gratis</div>
+    </div>
+
+    <div class="progress-bar" id="progressBar" onclick="seekAudio(event)">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="time-row">
+      <span id="currentTime">0:00</span>
+      <span>2:34</span>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" title="15 sec terug" onclick="skip(-15)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/><text x="8" y="16" font-size="6" fill="currentColor">15</text></svg>
+      </button>
+      <button class="play-btn" id="playBtn" onclick="togglePlay()">
+        <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="ctrl-btn" title="15 sec vooruit" onclick="skip(15)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/></svg>
+      </button>
+    </div>
+
+    <div class="chapter-list">
+      <h4>Hoofdstukken</h4>
+      <div class="chapter-item active" onclick="selectChapter(this, 0)">
+        <span class="chapter-num">1</span>
+        <span class="chapter-name">De eerste nacht</span>
+        <span class="chapter-dur">2:34</span>
+      </div>
+      <div class="chapter-item" onclick="openModal()">
+        <span class="chapter-num">2</span>
+        <span class="chapter-name">De Heksenwereld</span>
+        <span class="chapter-dur">4:12</span>
+        <span class="chapter-lock">🔒</span>
+      </div>
+      <div class="chapter-item" onclick="openModal()">
+        <span class="chapter-num">3</span>
+        <span class="chapter-name">De Koning van de Draken</span>
+        <span class="chapter-dur">5:08</span>
+        <span class="chapter-lock">🔒</span>
+      </div>
+      <div class="chapter-item" onclick="openModal()">
+        <span class="chapter-num">4</span>
+        <span class="chapter-name">De wijze Tovenaars</span>
+        <span class="chapter-dur">3:55</span>
+        <span class="chapter-lock">🔒</span>
+      </div>
+      <div class="chapter-item" onclick="openModal()">
+        <span class="chapter-num">5</span>
+        <span class="chapter-name">De Duistere Elf</span>
+        <span class="chapter-dur">6:20</span>
+        <span class="chapter-lock">🔒</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERHAAL + DETAILS -->
+<section class="about-section" id="verhaal">
+  <div>
+    <h2>Het verhaal</h2>
+    <p>
+      De kleine grote jongen beleeft iedere nacht een bijzonder fantastisch avontuur in Dromenland.
+      Hij komt er terecht in de wereld van Heksen en Tovenaars en maakt kennis met de Koning van de Draken.
+    </p>
+    <p>
+      Hij merkt dat speciale wezens zoals Heksen ook gewone eigenschappen hebben zoals humor.
+      Hij ontdekt dat machtige dieren zoals Draken ook hulp mogen aanvaarden van een kleine mens
+      en dat een kind wijze raad kan geven aan wijze Tovenaars.
+    </p>
+    <p>
+      Maar het onderlinge wantrouwen tussen de verschillende bewoners is soms pijnlijk groot.
+      Wanneer een gevaarlijke situatie escaleert en een groot probleem vormt voor geheel Dromenland,
+      gaan de poppen aan het dansen…
+    </p>
+    <p><strong>Kan de kleine grote jongen helpen? Kan hij het verschil maken?</strong></p>
+
+    <div class="tags">
+      <span class="tag">Fantasie</span>
+      <span class="tag">Jeugdboeken</span>
+      <span class="tag">Avontuurlijk</span>
+      <span class="tag">Magisch</span>
+      <span class="tag">Spannend</span>
+      <span class="tag">Leerrijk</span>
+    </div>
+
+    <div class="book-details">
+      <h4>Boekdetails</h4>
+      <div class="detail-row"><span>Auteur</span><span>Magali de Jonghe</span></div>
+      <div class="detail-row"><span>Illustraties</span><span>Miek Decleir</span></div>
+      <div class="detail-row"><span>Bladzijden</span><span>89</span></div>
+      <div class="detail-row"><span>Formaat</span><span>260 × 190 mm</span></div>
+      <div class="detail-row"><span>ISBN</span><span>9789460795312</span></div>
+      <div class="detail-row"><span>Type</span><span>Hardcover + Luisterboek</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="quote-box">
+      <blockquote>
+        Ik zie er nu al naar uit om het mijn kinderen 's avonds voor te lezen,
+        en ik wed dat ik na ieder hoofdstuk protest zal horen: 'Nog ééntje, papa! Please!'
+        En dat ik overstag zal gaan…
+      </blockquote>
+      <p class="quote-attr">
+        <strong>Peter Cremers</strong>
+        Stemacteur en journalist
+      </p>
+    </div>
+
+    <div class="quote-box" style="margin-top: 20px; background: linear-gradient(135deg, #3d1a6e, #6b3fa0);">
+      <blockquote>
+        Magali de Jonghe leidt je millimeter per millimeter rond in een wondere wereld
+        waar kleine en grote lessen spelender-, vliegender- en verwonderlijkergewijs
+        naar boven komen.
+      </blockquote>
+      <p class="quote-attr">
+        <strong>Jean Bosco Safari</strong>
+        Zanger, muzikant, performer
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ILLUSTRATIE GALLERY -->
+<section class="gallery-section">
+  <p class="section-label">Binnenkijken</p>
+  <h2 class="section-title">Een blik in het boek</h2>
+  <p class="section-sub">De prachtige illustraties van Miek Decleir geven kleur aan Dromenland.</p>
+
+  <div class="gallery-grid">
+    <img
+      src="https://www.uitgeverijhetpunt.be/wp-content/uploads/2020/12/9789460795312.jpg"
+      alt="Boekomslag"
+    />
+    <img
+      src="https://www.uitgeverijhetpunt.be/wp-content/uploads/2020/12/Paginas-van-de-kleine-grote-jongen-binnenwerk_Pagina_1k.jpg"
+      alt="Binnenwerk pagina 1"
+    />
+  </div>
+</section>
+
+<!-- AUTEURS -->
+<section class="authors-section" id="auteurs">
+  <p class="section-label">De makers</p>
+  <h2 class="section-title" style="color: var(--indigo);">Maak kennis met de auteurs</h2>
+  <p class="section-sub">Het verhaal achter het verhaal</p>
+
+  <div class="authors-grid">
+    <div class="author-card">
+      <img
+        class="author-avatar"
+        src="https://www.uitgeverijhetpunt.be/wp-content/uploads/2020/12/magali-150x150.jpg"
+        alt="Magali de Jonghe"
+      />
+      <div>
+        <h3>Magali de Jonghe</h3>
+        <p>
+          Projectmedewerker bij het Netwerk Palliatieve Zorg en oprichtster van Corazon —
+          coaching bij levensvragen, rouwbegeleiding en relaxatie.
+          Samenwonend en mama van een bijzonder fantastische kleine grote jongen.
+        </p>
+      </div>
+    </div>
+
+    <div class="author-card">
+      <img
+        class="author-avatar"
+        src="https://www.uitgeverijhetpunt.be/wp-content/uploads/2022/04/miek-decleir-150x150.jpg"
+        alt="Miek Decleir"
+      />
+      <div>
+        <h3>Miek Decleir</h3>
+        <p>
+          Leerkracht Plastische Opvoeding van opleiding. Haar tekeningen zijn poëtisch
+          en zacht van ondertoon — ze zetten Dromenland op een geheel eigen, gevoelige
+          manier op het papier.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / PRICING -->
+<section class="cta-section" id="kopen">
+  <p class="section-label" style="color: var(--gold);">Klaar om te luisteren?</p>
+  <h2>Begin je avontuur in Dromenland</h2>
+  <p>Eenmalige aankoop — onbeperkt beluisteren, op elk apparaat.</p>
+
+  <div class="pricing-card">
+    <div class="pricing-price"><sup>€</sup>9<span style="font-size:1.8rem;">,99</span></div>
+    <div class="pricing-desc">Eenmalige aankoop · Directe toegang</div>
+    <ul class="perks">
+      <li>Volledig luisterboek (alle hoofdstukken)</li>
+      <li>Beluisteren via browser of app</li>
+      <li>Onbeperkt herbeluisteren</li>
+      <li>Voortgang wordt bijgehouden</li>
+      <li>Directe toegang na betaling</li>
+    </ul>
+    <button class="btn-primary" style="width:100%; text-align:center;" onclick="openModal()">
+      Nu kopen
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    &copy; 2025 Magali de Jonghe &amp; <a href="https://www.uitgeverijhetpunt.be" target="_blank">Uitgeverij Het Punt</a>.
+    Alle rechten voorbehouden.
+  </p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOnOverlay(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2>Luisterboek kopen</h2>
+    <p>Vul je gegevens in. Na betaling ontvang je directe toegang tot het volledige luisterboek.</p>
+    <div class="form-group">
+      <label>Voornaam &amp; naam</label>
+      <input type="text" placeholder="Jan Janssen" />
+    </div>
+    <div class="form-group">
+      <label>E-mailadres</label>
+      <input type="email" placeholder="jan@voorbeeld.be" />
+    </div>
+    <button class="modal-submit" onclick="fakeCheckout()">
+      Doorgaan naar betaling — €9,99
+    </button>
+  </div>
+</div>
+
+<script>
+  // ── STARS ──────────────────────────────────────────────────────────────────
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left   = Math.random() * 100 + '%';
+    s.style.top    = Math.random() * 100 + '%';
+    s.style.animationDelay    = Math.random() * 3 + 's';
+    s.style.animationDuration = (2 + Math.random() * 3) + 's';
+    s.style.width  = s.style.height = (1 + Math.random() * 2.5) + 'px';
+    starsEl.appendChild(s);
+  }
+
+  // ── FAKE AUDIO PLAYER ──────────────────────────────────────────────────────
+  let playing = false;
+  let progress = 35; // % — start position
+  let interval = null;
+  const TOTAL_SECONDS = 154; // 2:34
+
+  function formatTime(pct) {
+    const secs = Math.floor((pct / 100) * TOTAL_SECONDS);
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  function updateUI() {
+    document.getElementById('progressFill').style.width = progress + '%';
+    document.getElementById('currentTime').textContent = formatTime(progress);
+  }
+
+  function togglePlay() {
+    playing = !playing;
+    const icon = document.getElementById('playIcon');
+    if (playing) {
+      icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      interval = setInterval(() => {
+        progress += (100 / TOTAL_SECONDS) * 0.5;
+        if (progress >= 100) { progress = 100; clearInterval(interval); playing = false; icon.innerHTML = '<path d="M8 5v14l11-7z"/>'; }
+        updateUI();
+      }, 500);
+    } else {
+      icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      clearInterval(interval);
+    }
+  }
+
+  function skip(secs) {
+    progress += (secs / TOTAL_SECONDS) * 100;
+    progress = Math.max(0, Math.min(100, progress));
+    updateUI();
+  }
+
+  function seekAudio(e) {
+    const bar = document.getElementById('progressBar');
+    const rect = bar.getBoundingClientRect();
+    progress = ((e.clientX - rect.left) / rect.width) * 100;
+    updateUI();
+  }
+
+  function selectChapter(el, idx) {
+    document.querySelectorAll('.chapter-item').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    progress = 0;
+    updateUI();
+  }
+
+  updateUI();
+
+  // ── MODAL ──────────────────────────────────────────────────────────────────
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+
+  function closeModalOnOverlay(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  function fakeCheckout() {
+    alert('Dit is een mockup — in de echte versie ga je hier naar het betalingsscherm.');
+    closeModal();
+  }
+</script>
+</body>
+</html>
