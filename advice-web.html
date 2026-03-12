@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luisterboek online verkopen — Platform Advies</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo:     #2d2a6e;
+      --purple:     #6b3fa0;
+      --gold:       #c9963a;
+      --gold-light: #f0d9a8;
+      --cream:      #faf7f2;
+      --text:       #2a2840;
+      --muted:      #7a7898;
+      --rule:       #e2ddf0;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f5f4fb;
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    /* ─── COVER ─────────────────────────────────────── */
+    .cover {
+      background: #0f0c24;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(107,63,160,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at  8% 12%, rgba(255,255,255,0.65) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 18% 38%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 28%  8%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(2px 2px at 38% 55%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 48% 22%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 58% 78%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 68% 15%, rgba(255,255,255,0.65) 0%, transparent 100%),
+        radial-gradient(2px 2px at 78% 48%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 32%, rgba(255,255,255,0.55) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 93% 68%, rgba(255,255,255,0.45) 0%, transparent 100%),
+        radial-gradient(1px 1px at 12% 72%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 22% 88%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(2px 2px at 52% 90%, rgba(255,255,255,0.35) 0%, transparent 100%),
+        radial-gradient(1px 1px at 72% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 84% 10%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at  4% 50%, rgba(255,255,255,0.45) 0%, transparent 100%),
+        radial-gradient(1px 1px at 96% 22%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(2px 2px at 44% 42%, rgba(255,255,255,0.25) 0%, transparent 100%),
+        radial-gradient(1px 1px at 62% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 32% 62%, rgba(255,255,255,0.55) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 520px;
+    }
+
+    .cover-book-img {
+      width: 200px;
+      border-radius: 6px;
+      box-shadow:
+        -8px 8px 40px rgba(0,0,0,0.8),
+        0 0 80px rgba(107,63,160,0.4);
+      margin-bottom: 36px;
+      display: block;
+    }
+
+    .cover-rule {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 20px;
+      opacity: 0.7;
+    }
+
+    .cover-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-size: 32px;
+      color: white;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    .cover-subtitle {
+      font-family: 'Arial', sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.06em;
+      margin-bottom: 30px;
+    }
+
+    .cover-rule2 {
+      width: 60px;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      margin: 0 auto 20px;
+    }
+
+    .cover-desc {
+      font-family: 'Arial', sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      max-width: 360px;
+    }
+
+    .cover-footer-text {
+      margin-top: 50px;
+      position: relative;
+      z-index: 1;
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── CONTENT ────────────────────────────────────── */
+    .content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 32px 80px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    h2 {
+      font-size: 26px;
+      font-weight: normal;
+      font-style: italic;
+      color: var(--indigo);
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+
+    .h2-rule {
+      width: 32px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: normal;
+      font-style: italic;
+      color: var(--purple);
+      margin: 28px 0 6px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    ul {
+      margin: 8px 0 12px 16px;
+      padding: 0;
+    }
+
+    li {
+      font-size: 16px;
+      margin-bottom: 6px;
+      list-style: none;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    strong { font-weight: bold; color: var(--indigo); }
+    em { color: var(--muted); font-style: italic; }
+
+    a {
+      color: var(--purple);
+      text-decoration: none;
+      font-family: 'Arial', sans-serif;
+      font-size: 14px;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    /* ─── PLATFORM ENTRY ─────────────────────────────── */
+    .platform {
+      margin: 24px 0;
+      padding: 24px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .platform:first-of-type { border-top: none; padding-top: 0; }
+
+    .platform-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .platform-name {
+      font-size: 20px;
+      font-style: italic;
+      color: var(--indigo);
+      font-weight: normal;
+    }
+
+    .platform-tag {
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .platform-url-row {
+      margin-bottom: 10px;
+      font-family: 'Arial', sans-serif;
+      font-size: 13px;
+      color: var(--purple);
+    }
+
+    .platform-body {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .platform-cost {
+      font-family: 'Arial', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .platform-cost strong { color: var(--indigo); }
+
+    .platform-verdict {
+      font-family: 'Arial', sans-serif;
+      font-size: 14px;
+      color: var(--purple);
+      font-style: italic;
+      border-left: 3px solid var(--gold);
+      padding-left: 12px;
+      margin-top: 10px;
+    }
+
+    /* ─── TABLE ──────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-family: 'Arial', sans-serif;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--indigo);
+      color: var(--indigo);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.hl td { color: var(--indigo); font-weight: bold; }
+    tr.hl td:first-child::after { content: ' ✦'; color: var(--gold); font-weight: normal; }
+
+    /* ─── CALLOUT ────────────────────────────────────── */
+    .callout {
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      padding: 20px 24px;
+      margin: 20px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .callout p, .callout li { font-size: 15px; }
+
+    /* ─── RECOMMENDATION ─────────────────────────────── */
+    .rec {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .rec:last-of-type { border-bottom: none; }
+
+    .rec-q {
+      font-size: 15px;
+      font-style: italic;
+      color: var(--muted);
+      min-width: 200px;
+      max-width: 200px;
+      padding-top: 2px;
+    }
+
+    .rec-a {
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .rec-a strong { display: block; margin-bottom: 2px; }
+
+    .rec-a span {
+      font-family: 'Arial', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .note {
+      font-family: 'Arial', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0 0 16px;
+    }
+
+    /* ─── SECTION DIVIDER ────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 48px 0;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 600px) {
+      .cover { padding: 60px 24px 40px; }
+      .cover-title { font-size: 24px; }
+      .content { padding: 40px 20px 60px; }
+      .rec { flex-direction: column; gap: 6px; }
+      .rec-q { min-width: unset; max-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ COVER ══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-content">
+    <img class="cover-book-img"
+      src="https://www.uitgeverijhetpunt.be/wp-content/uploads/2020/12/9789460795312.jpg"
+      alt="Boekomslag" />
+
+    <div class="cover-rule"></div>
+    <div class="cover-label">Platform Advies · 2026</div>
+    <div class="cover-title">Luisterboek online verkopen</div>
+    <div class="cover-subtitle">De bijzonder fantastische avonturen van de kleine grote jongen</div>
+    <div class="cover-rule2"></div>
+    <div class="cover-desc">
+      Een overzicht van alle mogelijkheden om dit luisterboek
+      betaald online aan te bieden — van bestaande platforms
+      tot een oplossing op maat.
+    </div>
+  </div>
+  <div class="cover-footer-text">Magali de Jonghe &nbsp;·&nbsp; Uitgeverij Het Punt</div>
+</div>
+
+<!-- ══ CONTENT ════════════════════════════════════════ -->
+<div class="content">
+
+  <!-- SECTIE 1: WAT MOET HET KUNNEN -->
+  <div class="section">
+    <h2>Wat moet het kunnen?</h2>
+    <div class="h2-rule"></div>
+
+    <p>Er is een luisterboek dat online verkocht moet worden. De kern van wat nodig is:</p>
+    <ul>
+      <li>Iemand betaalt, en krijgt daarna toegang om het luisterboek te beluisteren</li>
+      <li>Liefst: mensen kunnen het luisterboek niet zomaar doorsturen naar vrienden</li>
+    </ul>
+
+    <p style="margin-top: 16px;"><strong>Belangrijk:</strong> Welke optie ook gekozen wordt, er is sowieso een eigen webpagina nodig. Die pagina presenteert het luisterboek en heeft een "Koop nu"-knop. De betaling zelf wordt door het gekozen platform afgehandeld.</p>
+
+    <div class="callout" style="margin-top: 20px;">
+      <p><strong>Hosting voor de webpagina</strong></p>
+      <p style="margin-top: 8px;">Het domein is al gekocht. De pagina zelf hosten kost niets extra via GitHub Pages of Netlify — je betaalt enkel de jaarlijkse vernieuwing van het domein (~€10/jaar).</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- SECTIE 2: ZELF BOUWEN -->
+  <div class="section">
+    <h2>Zelf bouwen?</h2>
+    <div class="h2-rule"></div>
+
+    <p>Het is ook mogelijk om een eigen website te bouwen in plaats van een bestaand platform te gebruiken. Dat geeft volledige controle en is op termijn goedkoper, maar vraagt eenmalig wat tijd.</p>
+
+    <p>Echte kopieerbeveiliging (zoals Netflix gebruikt) is te complex voor een klein project. Maar er zijn goede alternatieven die het doorsturen moeilijk maken:</p>
+    <ul>
+      <li>De luisterlink verloopt automatisch — een doorgestuurde link werkt niet meer</li>
+      <li>Elke koper krijgt een eigen beveiligde toegang</li>
+      <li>Het audiobestand wordt nooit volledig verstuurd, alleen stukje per stukje afgespeeld</li>
+    </ul>
+
+    <h3>Tijdsinschatting</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Onderdeel</th><th>Tijd</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Beheerdersomgeving (FilamentPHP)</td><td>1 dag</td></tr>
+          <tr><td>Betaling integreren (Stripe)</td><td>½ dag</td></tr>
+          <tr><td>Streaming en toegangscontrole</td><td>1 dag</td></tr>
+          <tr><td>Server opzetten en live zetten</td><td>1 dag</td></tr>
+          <tr class="hl"><td>Totaal</td><td>±3,5 dagen</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Maandelijkse kosten achteraf</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Wat</th><th>Kost</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Server in Duitsland (Hetzner)</td><td>€4,51/mnd</td></tr>
+          <tr><td>SSL-certificaat (beveiliging)</td><td>Gratis</td></tr>
+          <tr><td>Betaaldienst Stripe</td><td>~3% per verkoop</td></tr>
+          <tr><td>Domeinnaam</td><td>~€10/jaar (al gekocht)</td></tr>
+          <tr class="hl"><td>Totaal</td><td>~€5–6/mnd + ~3% per verkoop</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="platform-verdict" style="margin-top: 20px;">
+      Zelf bouwen kost eenmalig ±3,5 dagen werk, daarna ~€5/mnd. Interessant als er meer producten bijkomen of volledige controle belangrijk is. Voor één luisterboek is een bestaand platform de snelste keuze.
+    </div>
+
+    <div class="callout" style="margin-top: 20px;">
+      <p><strong>Volledige controle</strong></p>
+      <p style="margin-top: 8px;">Bij een eigen website beslis je over alles zelf: hoe de pagina eruitziet, welke kleuren en lettertypes er staan, hoe de luisterervaring werkt. Het voelt niet aan als een vreemd platform — het is van jou, van a tot z.</p>
+      <p style="margin-top: 8px;">Bij een bestaand platform pas je je aan aan hun regels. Soms mag je het ontwerp een beetje aanpassen, maar de basis blijft altijd hun stijl.</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- SECTIE 3: PLATFORMS -->
+  <div class="section">
+    <h2>De platforms</h2>
+    <div class="h2-rule"></div>
+
+    <p class="note">De platforms gemarkeerd met ✦ zijn de meest geschikte opties voor dit project.</p>
+
+    <!-- Bandcamp -->
+    <div class="platform">
+      <div class="platform-header">
+        <span class="platform-name">Bandcamp</span>
+        <span class="platform-tag">🇺🇸 Verenigde Staten</span>
+      </div>
+      <div class="platform-url-row"><a href="https://bandcamp.com">bandcamp.com</a></div>
+      <p class="platform-body">Eigenlijk een platform voor muzikanten, maar je kan er ook audiobestanden op verkopen.</p>
+      <p class="platform-cost">Van elke verkoop gaat <strong>~19–21%</strong> naar Bandcamp en de betaaldienst. Per €10 houd je ±€8 over.</p>
+      <ul style="margin-bottom: 8px;">
+        <li>Kopers kunnen het bestand downloaden en doorsturen</li>
+        <li>Niet gemaakt voor luisterboeken</li>
+      </ul>
+      <div class="platform-verdict">Werkt, maar is duur en biedt geen bescherming tegen doorsturen.</div>
+    </div>
+
+    <!-- Gumroad -->
+    <div class="platform">
+      <div class="platform-header">
+        <span class="platform-name">Gumroad</span>
+        <span class="platform-tag">🇺🇸 Verenigde Staten</span>
+      </div>
+      <div class="platform-url-row"><a href="https://gumroad.com">gumroad.com</a></div>
+      <p class="platform-body">Een eenvoudig platform om digitale producten te verkopen — foto's, e-books, audio.</p>
+      <p class="platform-cost">Van elke verkoop gaat <strong>10% + €0,50</strong> naar Gumroad. Per €10 houd je ±€8,50 over.</p>
+      <ul style="margin-bottom: 8px;">
+        <li>Kopers krijgen een downloadlink en kunnen het bestand doorsturen</li>
+      </ul>
+      <div class="platform-verdict">Eenvoudig en goedkoper dan Bandcamp, maar geen bescherming.</div>
+    </div>
+
+    <!-- Lemon Squeezy -->
+    <div class="platform">
+      <div class="platform-header">
+        <span class="platform-name">Lemon Squeezy ✦</span>
+        <span class="platform-tag">🇺🇸 Verenigde Staten</span>
+      </div>
+      <div class="platform-url-row"><a href="https://www.lemonsqueezy.com">lemonsqueezy.com</a></div>
+      <p class="platform-body">Vergelijkbaar met Gumroad maar goedkoper. Regelt ook automatisch de BTW — handig bij verkopen in meerdere landen.</p>
+      <p class="platform-cost">Van elke verkoop gaat <strong>5% + €0,50</strong> naar Lemon Squeezy. Geen maandelijks abonnement. Per €10 houd je ±€9 over.</p>
+      <ul style="margin-bottom: 8px;">
+        <li>Kopers kunnen het bestand nog steeds downloaden en doorsturen</li>
+      </ul>
+      <div class="platform-verdict">De goedkoopste optie zonder maandelijkse kost. Goed startpunt als beveiliging minder belangrijk is.</div>
+    </div>
+
+    <!-- Payhip -->
+    <div class="platform">
+      <div class="platform-header">
+        <span class="platform-name">Payhip</span>
+        <span class="platform-tag">🇬🇧 Verenigd Koninkrijk</span>
+      </div>
+      <div class="platform-url-row"><a href="https://payhip.com">payhip.com</a></div>
+      <p class="platform-body">Gelijkaardig aan Lemon Squeezy, maar met drie prijsplannen. Hoe meer je betaalt per maand, hoe minder commissie per verkoop.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Plan</th><th>Maandelijks</th><th>Commissie</th><th>Per €10 houd je over</th></tr></thead>
+          <tbody>
+            <tr><td>Gratis</td><td>€0</td><td>8%</td><td>±€9,20</td></tr>
+            <tr><td>Plus</td><td>$29</td><td>5%</td><td>±€9,50</td></tr>
+            <tr><td>Pro</td><td>$99</td><td>3%</td><td>±€9,70</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul style="margin-bottom: 8px;">
+        <li>Kopers kunnen het bestand downloaden en doorsturen</li>
+      </ul>
+      <div class="platform-verdict">Gratis plan volstaat voor een klein volume. Pro is alleen interessant bij heel veel verkopen.</div>
+    </div>
+
+    <!-- Soundwise -->
+    <div class="platform">
+      <div class="platform-header">
+        <span class="platform-name">Soundwise ✦</span>
+        <span class="platform-tag">🇺🇸 Verenigde Staten</span>
+      </div>
+      <div class="platform-url-row"><a href="https://soundwise.co">soundwise.co</a></div>
+      <p class="platform-body">Speciaal gemaakt voor luisterboeken en audiocursussen. Kopers kunnen het bestand <strong>niet</strong> downloaden — ze kunnen alleen luisteren via browser of app, net zoals bij Spotify.</p>
+      <p class="platform-cost">Maandelijks abonnement van <strong>~$19 tot $79</strong> afhankelijk van het plan.</p>
+      <ul style="margin-bottom: 8px;">
+        <li>Kopers kunnen het luisterboek niet downloaden of doorsturen</li>
+        <li>Speciaal gemaakt voor audio — werkt meteen goed</li>
+      </ul>
+      <div class="platform-verdict">De beste keuze als je wil vermijden dat mensen het luisterboek doorsturen.</div>
+    </div>
+
+    <!-- Digistore24 -->
+    <div class="platform">
+      <div class="platform-header">
+        <span class="platform-name">Digistore24</span>
+        <span class="platform-tag">🇩🇪 Duitsland / Ierland</span>
+      </div>
+      <div class="platform-url-row"><a href="https://www.digistore24.com">digistore24.com</a></div>
+      <p class="platform-body">Een Duits platform voor digitale producten. Europees bedrijf — beter voor de privacywetgeving.</p>
+      <p class="platform-cost">Van elke verkoop gaat <strong>~7,9% + €1</strong> naar Digistore24. Per €10 houd je ±€8,10 over.</p>
+      <ul style="margin-bottom: 8px;">
+        <li>Meer gericht op cursussen dan op luisterboeken</li>
+        <li>Geen beveiliging tegen doorsturen</li>
+      </ul>
+      <div class="platform-verdict">Goede keuze als Europese privacyregels belangrijk zijn, maar geen extra beveiliging.</div>
+    </div>
+
+    <!-- SendOwl -->
+    <div class="platform">
+      <div class="platform-header">
+        <span class="platform-name">SendOwl ✦</span>
+        <span class="platform-tag">🇬🇧 Verenigd Koninkrijk</span>
+      </div>
+      <div class="platform-url-row"><a href="https://www.sendowl.com">sendowl.com</a></div>
+      <p class="platform-body">Rekent geen commissie per verkoop. In plaats daarvan betaal je een vast bedrag per maand. Ondersteunt streaming en onzichtbare watermerken zodat je kan traceren wie iets heeft doorgestuurd.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Plan</th><th>Maandelijks</th><th>Commissie</th><th>Geschikt voor</th></tr></thead>
+          <tbody>
+            <tr><td>Launch</td><td>$39</td><td>0%</td><td>Tot $10.000/jaar</td></tr>
+            <tr><td>Grow</td><td>$87</td><td>0%</td><td>Tot $36.000/jaar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul style="margin-bottom: 8px;">
+        <li>Klanten kunnen direct luisteren in de browser — geen download nodig</li>
+        <li>Geen commissie per verkoop</li>
+      </ul>
+      <div class="platform-verdict">Streaming en beveiliging zonder commissie per verkoop. Sterkste optie met Europese roots.</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- SECTIE 4: OVERZICHT -->
+  <div class="section">
+    <h2>Overzicht</h2>
+    <div class="h2-rule"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Platform</th><th>Land</th><th>Maandelijks</th><th>Commissie</th><th>Beveiliging</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bandcamp</td><td>VS</td><td>€0</td><td>~19–21%</td><td>Geen</td></tr>
+          <tr><td>Gumroad</td><td>VS</td><td>€0</td><td>~10% + €0,50</td><td>Geen</td></tr>
+          <tr class="hl"><td>Lemon Squeezy</td><td>VS</td><td>€0</td><td>~5% + €0,50</td><td>Geen</td></tr>
+          <tr><td>Payhip</td><td>UK</td><td>€0 – $99</td><td>3–8%</td><td>Geen</td></tr>
+          <tr><td>Digistore24</td><td>DE/IE</td><td>€0</td><td>~7,9% + €1</td><td>Geen</td></tr>
+          <tr class="hl"><td>SendOwl</td><td>UK</td><td>$39</td><td>0%</td><td>Streaming + watermerk</td></tr>
+          <tr class="hl"><td>Soundwise</td><td>VS</td><td>$19–79</td><td>Variabel</td><td>Streaming only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- SECTIE 5: AANBEVELING -->
+  <div class="section">
+    <h2>Aanbeveling</h2>
+    <div class="h2-rule"></div>
+
+    <div class="rec">
+      <div class="rec-q">Zo goedkoop en eenvoudig mogelijk?</div>
+      <div class="rec-a">
+        <strong>Lemon Squeezy</strong>
+        <span>Geen maandelijkse kost, laagste commissie, snel ingesteld. Ga naar <a href="https://www.lemonsqueezy.com">lemonsqueezy.com</a>.</span>
+      </div>
+    </div>
+
+    <div class="rec">
+      <div class="rec-q">Mensen mogen het niet kunnen doorsturen?</div>
+      <div class="rec-a">
+        <strong>Soundwise</strong>
+        <span>Kopers kunnen alleen luisteren, niet downloaden. Ga naar <a href="https://soundwise.co">soundwise.co</a>.</span>
+      </div>
+    </div>
+
+    <div class="rec">
+      <div class="rec-q">Europees platform met streaming?</div>
+      <div class="rec-a">
+        <strong>SendOwl</strong>
+        <span>Streaming en beveiliging, geen commissie per verkoop. Ga naar <a href="https://www.sendowl.com">sendowl.com</a>.</span>
+      </div>
+    </div>
+
+    <div class="rec">
+      <div class="rec-q">Meer producten gepland, volledige controle?</div>
+      <div class="rec-a">
+        <strong>Zelf bouwen</strong>
+        <span>±3,5 dagen werk, daarna ~€5/mnd vaste kosten en ~3% per verkoop via Stripe.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -2,186 +2,210 @@
 
 ## Context
 
-Een klant wil een betaald luisterboek online verkopen. Vereisten:
+Er is een luisterboek dat online verkocht moet worden. Wat moet het kunnen:
 
-- Klanten betalen en krijgen dan toegang tot het luisterboek
-- Nice to have: inhoud kan niet zomaar worden doorgestuurd of gedeeld tussen gebruikers
+- Iemand betaalt, en kan dan het luisterboek beluisteren
+- Liefst: mensen kunnen het luisterboek niet zomaar doorsturen naar vrienden
+
+**Belangrijk:** Welke optie ook gekozen wordt, er is sowieso een eigen webpagina nodig. Die pagina presenteert het luisterboek en heeft een "Koop nu"-knop die doorlinkt naar het gekozen platform. Daar wordt dan de betaling afgehandeld.
+
+Voor die pagina is hosting nodig. De goedkoopste opties:
+
+| Optie | Kost hosting |
+|---|---|
+| GitHub Pages | Gratis |
+| Netlify | Gratis |
+| Hetzner VPS | €4,51/mnd |
+
+Het domein is al gekocht. De hosting van de pagina is dus **gratis** via GitHub Pages of Netlify — je betaalt alleen de jaarlijkse vernieuwing van het domein (~€10/jaar).
 
 ---
 
 ## Zelf bouwen?
 
-Een basis betaalmuur met streaming is **goed haalbaar** voor een ontwikkelaar (1–2 weken werk). Echte DRM (zoals Netflix gebruikt) is echter zeer complex en vereist licenties van Google, Apple en Microsoft — niet praktisch voor een klein project.
+Het is ook mogelijk om een eigen website te bouwen in plaats van een bestaand platform te gebruiken. Dat geeft meer controle en is op termijn goedkoper, maar vraagt wel eenmalig wat tijd om op te zetten.
 
-**Praktische alternatieven voor DRM:**
-- Ondertekende, aflopende URL's (link werkt maar X minuten)
-- Gebruikersgebonden tokens (geen gelijktijdige logins mogelijk)
-- Server-side streaming (nooit het volledige bestand versturen)
-- Audio-watermarking (verborgen identifier per aankoop om lekken te traceren)
+Echte kopieerbeveiliging (zoals Netflix gebruikt) is te complex voor een klein project. Maar er zijn goede alternatieven die het doorsturen moeilijk maken:
+- De luisterlink verloopt automatisch na een paar minuten — een doorgestuurde link werkt dus niet meer
+- Elke koper krijgt een eigen beveiligde toegang
+- Het audiobestand wordt nooit volledig verstuurd, alleen stukje per stukje afgespeeld
 
-| Aanpak | Inspanning | Kosten | Beschermingsniveau |
-|---|---|---|---|
-| Basis betaalmuur + streaming | Laag (1–2 weken) | Laag | Gemiddeld |
-| + watermarking | Gemiddeld (+1 week) | Laag | Gemiddeld-hoog |
-| Echte DRM | Zeer hoog | Hoog | Hoog |
-| Soundwise gebruiken | Geen | $19–79/mnd | Hoog |
+### Tijdsinschatting
+
+| Onderdeel | Tijd |
+|---|---|
+| Beheerdersomgeving (FilamentPHP) | 1 dag |
+| Betaling integreren (Stripe) | ½ dag |
+| Streaming + toegangscontrole | 1 dag |
+| Server opzetten en live zetten | 1 dag |
+| **Totaal** | **±3,5 dagen** |
+
+### Maandelijkse kosten achteraf
+
+| Wat | Kost |
+|---|---|
+| Server in Duitsland (Hetzner) | €4,51/mnd |
+| SSL-certificaat (beveiliging website) | Gratis |
+| Betaaldienst Stripe | ~3% per verkoop |
+| Domeinnaam (optioneel) | ~€10/jaar |
+| **Totaal** | **~€5–6/mnd + ~3% per verkoop** |
+
+**Conclusie:** Zelf bouwen kost eenmalig ±3,5 dagen werk, daarna slechts ~€5/mnd. Interessant als er meer producten bijkomen of als volledige controle belangrijk is. Voor één luisterboek is een bestaand platform de snelste en eenvoudigste keuze.
 
 ---
 
 ## Platform Opties
 
 ### Bandcamp
+🔗 [bandcamp.com](https://bandcamp.com)
 
-Primair een muziekplatform, maar ondersteunt ook audiobestanden.
+Bandcamp is eigenlijk een platform voor muzikanten, maar je kan er ook audiobestanden op verkopen.
 
-**Land:** Verenigde Staten (eigendom van Songtradr sinds 2022)
+**Land:** Verenigde Staten
 
 **Kosten:**
-- 15% commissie op digitale items (daalt naar 10% na $5.000 USD omzet)
-- +4–6% betalingsverwerker
-- **Totaal: ~19–21% per verkoop**
+- Van elke verkoop gaat 15% naar Bandcamp (daalt naar 10% als je meer dan $5.000 verkoopt)
+- De bank/betaaldienst rekent ook nog eens 4–6% aan
+- **Dus per €10 verkoop houd je ±€8 over**
 
-**Beperkingen:**
-- Klanten kunnen het bestand downloaden (MP3/FLAC) — geen controle over verdere verspreiding
-- Geen native DRM of streaming-only optie
-- Geen luisterboek-specifieke functies (hoofdstukken, voortgang bijhouden)
+**Nadelen:**
+- Kopers kunnen het bestand downloaden en daarna zomaar doorsturen
+- Geen bescherming tegen delen
+- Niet echt gemaakt voor luisterboeken
 
-**Conclusie:** Werkt als basisoplossing, maar biedt weinig bescherming tegen doorsturen.
+**Conclusie:** Werkt, maar is duur en biedt geen bescherming.
 
 ---
 
 ### Gumroad
+🔗 [gumroad.com](https://gumroad.com)
 
-Een eenvoudig verkoopplatform voor digitale producten.
+Gumroad is een eenvoudig platform om digitale producten te verkopen — foto's, e-books, audio, ...
 
-**Land:** Verenigde Staten (San Francisco)
+**Land:** Verenigde Staten
 
 **Kosten:**
-- 10% + $0,50 per transactie (via eigen profiel/links)
-- 30% als klant via de Gumroad marketplace ontdekt wordt
-- **Totaal: ~10% + $0,50 per verkoop**
+- Van elke verkoop gaat 10% + €0,50 naar Gumroad
+- **Dus per €10 verkoop houd je ±€8,50 over**
 
-**Beperkingen:**
-- Klanten ontvangen een downloadlink — bestand kan worden doorgestuurd
-- Geen streaming-only optie
+**Nadelen:**
+- Kopers krijgen een downloadlink en kunnen het bestand doorsturen
+- Geen bescherming tegen delen
 
-**Conclusie:** Eenvoudig in te stellen, lage kosten, maar geen inhoudsbeveiliging.
+**Conclusie:** Heel eenvoudig in te stellen en goedkoper dan Bandcamp, maar nog steeds geen bescherming.
 
 ---
 
 ### Lemon Squeezy
+🔗 [lemonsqueezy.com](https://www.lemonsqueezy.com)
 
-Een platform voor digitale producten met merchant-of-record BTW-afhandeling.
+Lemon Squeezy is vergelijkbaar met Gumroad maar goedkoper. Ze regelen ook automatisch de BTW — handig als je aan mensen in verschillende landen verkoopt.
 
-**Land:** Verenigde Staten (opgericht 2019, remote team)
+**Land:** Verenigde Staten
 
 **Kosten:**
-- 5% + $0,50 per transactie
-- Geen maandelijkse kosten
-- **Totaal: ~5% + $0,50 per verkoop**
+- Van elke verkoop gaat 5% + €0,50 naar Lemon Squeezy
+- Geen maandelijks abonnement
+- **Dus per €10 verkoop houd je ±€9 over**
 
-**Voordelen:**
-- Regelt BTW/belasting wereldwijd (merchant of record)
-- Beveiligde, ondertekende downloadlinks (gelimiteerd)
+**Nadelen:**
+- Kopers kunnen het bestand nog steeds downloaden en doorsturen
 
-**Beperkingen:**
-- Nog steeds downloadgebaseerd — bestanden kunnen worden gedeeld na download
-
-**Conclusie:** Beste prijs-per-verkoop voor een eenvoudige opzet zonder maandelijkse kosten.
+**Conclusie:** De goedkoopste optie zonder maandelijkse kost. Goed startpunt als beveiliging minder belangrijk is.
 
 ---
 
 ### Payhip
+🔗 [payhip.com](https://payhip.com)
 
-Een flexibel platform voor digitale producten met gelaagde prijzen.
+Payhip werkt gelijkaardig aan Lemon Squeezy, maar heeft drie prijsplannen. Hoe meer je betaalt per maand, hoe minder commissie ze aanrekenen per verkoop.
 
 **Land:** Verenigd Koninkrijk (Londen)
 
 **Kosten:**
 
-| Plan | Maandelijkse kost | Transactiekosten | Betalingsverwerker | Effectief totaal |
-|------|------------------|------------------|--------------------|------------------|
-| Free | €0 | 5% | +~2,9% + $0,30 (Stripe/PayPal) | ~8% |
-| Plus | $29/mnd | 2% | +~2,9% + $0,30 | ~5% |
-| Pro | $99/mnd | 0% | +~2,9% + $0,30 | ~3% |
+| Plan | Maandelijkse kost | Commissie per verkoop | Per €10 verkoop houd je over |
+|------|------------------|-----------------------|------------------------------|
+| Gratis | €0 | 8% | ±€9,20 |
+| Plus | $29/mnd | 5% | ±€9,50 |
+| Pro | $99/mnd | 3% | ±€9,70 |
 
-**Beperkingen:**
-- Downloadgebaseerd — geen inhoudsbeveiliging
+Het Pro-plan is alleen interessant als je heel veel verkoopt. Voor een enkel luisterboek volstaat het gratis plan.
 
-**Conclusie:** Pro-plan is interessant bij hoog volume; anders is Free of Plus voldoende.
+**Nadelen:**
+- Kopers kunnen het bestand downloaden en doorsturen
+
+**Conclusie:** Goed alternatief voor Lemon Squeezy. Gratis plan is voldoende voor een klein volume.
 
 ---
 
 ### Soundwise
+🔗 [soundwise.co](https://soundwise.co)
 
-Een audio-specifiek platform voor podcasts, luisterboeken en audiocursussen.
+Soundwise is speciaal gemaakt voor luisterboeken en audiocursussen. Het grote verschil met de andere platforms: kopers kunnen het bestand **niet** downloaden. Ze kunnen alleen luisteren via de browser of de app — net zoals bij Spotify.
 
 **Land:** Verenigde Staten
 
 **Kosten:**
-- Betaalde plannen vanaf ~$19–79/maand (controleer soundwise.co voor actuele prijzen)
+- Maandelijks abonnement van ~$19 tot $79 (afhankelijk van het plan)
+- Controleer de actuele prijzen op hun website
 
 **Voordelen:**
-- Klanten **streamen via app of browser** — geen downloadmogelijkheid
-- Inhoud kan niet eenvoudig worden doorgestuurd of gedeeld
-- Ingebouwde betaalmuur en toegangscontrole
+- Kopers kunnen het luisterboek **niet** downloaden of doorsturen
+- Speciaal gemaakt voor audio — werkt meteen goed
 
-**Conclusie:** Beste optie als inhoudsbeveiliging een prioriteit is. Het enige platform hier dat bestandsdeling by design voorkomt.
+**Conclusie:** De beste keuze als je wil vermijden dat mensen het luisterboek doorsturen. Nadeel is de maandelijkse kost.
 
 ---
 
 ### Digistore24
+🔗 [digistore24.com](https://www.digistore24.com)
 
-Een all-in-one verkoopplatform voor digitale producten, opgericht in Duitsland.
+Digistore24 is een Duits platform voor digitale producten. Voordeel: het is een Europees bedrijf, wat beter is voor de privacywetgeving (GDPR).
 
-**Land:** Duitsland / Ierland (Europese entiteit in Dublin)
+**Land:** Duitsland / Ierland
 
 **Kosten:**
-- ~7,9% + €1 per verkoop (als merchant of record)
-- Geen maandelijkse kosten
-- **Totaal: ~7,9% + €1 per verkoop**
+- Van elke verkoop gaat ~7,9% + €1 naar Digistore24
+- Geen maandelijks abonnement
+- **Dus per €10 verkoop houd je ±€8,10 over**
 
 **Voordelen:**
-- Volledig GDPR-compliant
-- EU BTW wordt automatisch afgehandeld
-- Europees bedrijf
+- Europees bedrijf — voldoet aan Europese privacyregels
+- Regelt BTW automatisch
 
-**Beperkingen:**
-- Meer gericht op info-producten en cursussen, niet specifiek op luisterboeken
-- Geen content-beveiliging of streaming
-- Interface voelt wat verouderd
+**Nadelen:**
+- Meer gericht op cursussen en infoproducten, niet specifiek op luisterboeken
+- Kopers kunnen het bestand nog steeds downloaden
 
-**Conclusie:** Goede keuze als GDPR/Europese hosting een harde eis is, maar biedt geen audioboek-specifieke functies.
+**Conclusie:** Goede keuze als Europese privacyregels belangrijk zijn, maar geen extra beveiliging.
 
 ---
 
 ### SendOwl
+🔗 [sendowl.com](https://www.sendowl.com)
 
-Een platform voor digitale producten, opgericht in Londen.
+SendOwl is opgericht in Londen en heeft een interessant verschil met de andere platforms: ze rekenen **geen commissie per verkoop**. In plaats daarvan betaal je een vast bedrag per maand. Ze ondersteunen ook streaming en kunnen een onzichtbaar watermerk in bestanden zetten zodat je kan traceren wie iets heeft doorgestuurd.
 
-**Land:** Verenigd Koninkrijk (Londen) — Europese roots, vergelijkbare privacywetgeving als GDPR
+**Land:** Verenigd Koninkrijk
 
 **Kosten:**
-- **Geen commissie per verkoop**
-- Vaste maandelijkse kost:
 
-| Plan | Maandelijkse kost | Max. omzet/jaar |
-|------|------------------|-----------------|
-| Launch | $39/mnd | $10.000 |
-| Grow | $87/mnd | $36.000 |
-| Scale | $159/mnd | $100.000 |
+| Plan | Maandelijkse kost | Commissie per verkoop | Geschikt voor |
+|------|------------------|-----------------------|---------------|
+| Launch | $39/mnd | 0% | Tot $10.000/jaar omzet |
+| Grow | $87/mnd | 0% | Tot $36.000/jaar omzet |
+| Scale | $159/mnd | 0% | Tot $100.000/jaar omzet |
 
 **Voordelen:**
-- **Streaming ingebouwd** — klanten kunnen direct in de browser luisteren
-- **PDF-stamping / watermarking** — unieke koperidentificatie per download
-- **Download-limieten** — stel in hoe vaak een bestand gedownload kan worden
-- Geen commissie per verkoop → voordelig bij hogere volumes
+- Klanten kunnen direct luisteren in de browser — geen download nodig
+- Je kan instellen hoe vaak iemand een bestand mag downloaden
+- Geen commissie per verkoop — bij veel verkopen voordeliger
 
-**Beperkingen:**
-- Niet puur EU (UK-based), maar vergelijkbare privacywetgeving
-- Maandelijkse kost ook bij lage volumes
+**Nadelen:**
+- Maandelijkse kost, ook als je weinig verkoopt
 
-**Conclusie:** Sterkste Europese optie voor een luisterboek: streaming + watermarking zonder commissie per verkoop.
+**Conclusie:** De sterkste optie met Europese roots: streaming + beveiliging zonder commissie per verkoop.
 
 ---
 
@@ -203,14 +227,15 @@ Een platform voor digitale producten, opgericht in Londen.
 
 ## Aanbeveling
 
-| Prioriteit | Aanbevolen platform |
-|------------|---------------------|
-| Laagste kosten, eenvoudige opzet | **Lemon Squeezy** |
-| Inhoudsbeveiliging + Europese roots | **SendOwl** |
-| Inhoudsbeveiliging, VS-platform | **Soundwise** |
-| GDPR harde eis, Europees bedrijf | **Digistore24** |
-| Hoog volume, laagste %-commissie | **Payhip Pro** |
+| Wat is het belangrijkst? | Kies dan voor |
+|--------------------------|---------------|
+| Zo goedkoop mogelijk, snel starten | **Lemon Squeezy** → [lemonsqueezy.com](https://www.lemonsqueezy.com) |
+| Mensen kunnen het niet doorsturen | **Soundwise** → [soundwise.co](https://soundwise.co) |
+| Europees bedrijf + streaming | **SendOwl** → [sendowl.com](https://www.sendowl.com) |
+| Europees bedrijf, geen maandelijkse kost | **Digistore24** → [digistore24.com](https://www.digistore24.com) |
 
-Als de voornaamste zorg het voorkomen van doorsturen is, zijn **SendOwl** en **Soundwise** de enige platforms die dit by design aanpakken — via streaming en/of watermarking.
+**Kort samengevat:**
 
-Als inhoudsbeveiliging minder kritisch is en eenvoud/kostprijs primeert, biedt **Lemon Squeezy** de beste deal zonder maandelijkse kosten en met de laagste commissie per transactie.
+- Wil je het **eenvoudig en goedkoop** houden? → kies **Lemon Squeezy**. Geen maandelijkse kost, lage commissie, snel ingesteld.
+- Wil je zeker zijn dat mensen het luisterboek **niet kunnen doorsturen**? → kies **Soundwise**. Kopers kunnen alleen luisteren, niet downloaden.
+- Wil je een **Europees platform met streaming**? → kies **SendOwl**.
